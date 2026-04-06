@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">✈</span> 
+        <span class="logo-text">TravelDash</span>
+      </div>
+      <p class="header-sub">La teva finestra al món</p>
+    </div>
+  </header>
+
+  <section class="selector-section">
+    <div class="selector-wrapper">
+      <label for="citySelect" class="selector-label">On vols viatjar?</label>
+      <div class="select-container">
+        <select id="citySelect">
+          <option value="">— Selecciona una ciutat —</option>
+          <option value="barcelona">🇪🇸 Barcelona</option>
+          <option value="london">🇬🇧 London</option>
+          <option value="paris">🇫🇷 Paris</option>
+             <option value="newyork">🇺🇸 New York</option>
+          <option value="tokyo">🇯🇵 Tokyo</option>
+        </select>
+        <span class="select-arrow">▾</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+    <p>Carregant dades...</p>
+  </div>
+
+  <main id="dashboard" class="dashboard hidden">
+
+    <section class="card card-hero" id="card-resum">
+      <div class="card-bg-overlay"></div>
+      <div class="card-content">
+        <div class="city-info">
+          <h2 id="city-name" class="city-title">—</h2>
+          <p id="city-country" class="city-country">—</p>
+        </div>
+        <div class="city-stats">
+          <div class="stat">
+            <span class="stat-icon">🌡️</span>
+            <span id="summary-temp" class="stat-value">—°C</span>
+            <span class="stat-label">Temperatura</span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon">💱</span>
+            <span id="summary-currency" class="stat-value">—</span>
+            <span class="stat-label">Moneda local</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="widgets-grid">
+
+      <section class="card card-weather">
+        <h3 class="card-title">🌤 Meteorologia</h3>
+        <div class="weather-main">
+          <div class="weather-temp-block">
+            <span id="weather-icon" class="weather-big-icon">—</span>
+            <span id="weather-temp" class="weather-temp">—°C</span>
+          </div>
+          <div class="weather-details">
+            <div class="weather-row">
+              <span>Sensació tèrmica</span>
+              <strong id="weather-feels">—°C</strong>
+            </div>
+            <div class="weather-row">
+              <span>Humitat</span>
+              <strong id="weather-humidity">—%</strong>
+            </div>
+            <div class="weather-row">
+              <span>Vent</span>
+              <strong id="weather-wind">— km/h</strong>
+            </div>
+            <div class="weather-row rain-row">
+              <span>Precipitació</span>
+              <strong id="weather-rain" class="rain-badge">—</strong>
+            </div>
+          </div>
+        </div>
+        <div id="weather-desc" class="weather-desc">—</div>
+
+        <div class="forecast-section">
+          <p class="forecast-title">Pròxims 3 dies</p>
+          <div id="forecast-grid" class="forecast-grid"></div>
+        </div>
+      </section>
+
+      <section class="card card-currency">
+        <h3 class="card-title">Conversió de moneda</h3>
+        <div class="currency-form">
+          <div class="currency-input-group">
+            <label for="eurAmount">Quantitat en EUR</label>
+            <div class="input-row">
+              <span class="currency-prefix">€</span>
+              <input type="number" id="eurAmount" placeholder="100" min="0" value="100" />
+            </div>
+          </div>
+          <div class="currency-arrow">→</div>
+          <div class="currency-result-block">
+            <p class="result-label">Resultat</p>
+            <p id="conversion-result" class="conversion-result">—</p>
+            <p id="conversion-rate" class="conversion-rate">1 EUR = — <span id="local-currency-code">?</span></p>
+          </div>
+        </div>
+        <button id="convertBtn" class="btn-convert">Convertir</button>
+      </section>
+
+    </div>
+
+    <section class="card card-tip" id="card-tip">
+      <span class="tip-icon">✈️</span>
+      <p id="travel-tip" class="tip-text">—</p>
+    </section>
+
+  </main>
+ 
+  <script src="main.js"></script>
+</body>
+</html>
